@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Acesso</title>
+</head>
+<body>
+  <h1>Sistema de Classificação de Usuários</h1>
+  <p>Abra o console (F12 → Console) para ver as mensagens.</p>
+
+  <script>
+    
+    let idade = Number(prompt("Digite sua idade:"));
+    let status = prompt("Digite seu status (registrado / não registrado):");
+
+   
+    let maioridade = (idade >= 18) ? "Maior de idade" : "Menor de idade";
+    console.log("Classificação: " + maioridade);
+
+   
+    switch (status.toLowerCase()) {
+      case "registrado":
+        console.log("Bem-vindo, usuário registrado!");
+        break;
+      case "não registrado":
+      case "nao registrado": 
+        console.log("Por favor, complete seu registro.");
+        break;
+      default:
+        console.log("Status desconhecido.");
+    }
+
+   
+    if (idade >= 18 && status.toLowerCase() === "registrado") {
+      console.log("Acesso completo liberado!");
+    } else if (idade < 18 || status.toLowerCase() !== "registrado") {
+      console.log("Acesso limitado.");
+    }
+  </script>
+</body>
+</html>
